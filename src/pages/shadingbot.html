@@ -31,14 +31,14 @@
   </table>
   </div>
 
-  <p>With the brush as calibrated, the three methods tie. When the brush is 20% off, both feedback methods cut the open-loop error by more than half. On the tilted canvas, force only does worst: the slope skews the surface and stiffness fit it makes at each touchdown. The paint model's limits are still placeholder values.</p>
+  <p>With the brush as calibrated, the three methods tie. When the brush is 20% off, both feedback methods cut the open-loop error by more than half. On the tilted canvas, force only does worst: the slope throws off its surface and stiffness fit at each touchdown. Force only also uses the simulator's exact paint rule to turn its stiffness estimate into a depth, which a real robot wouldn't know. The paint model's limits are still placeholder values.</p>
 
   <h2>Changes</h2>
   <ul>
     <li>The camera moved from overhead to the front of the canvas. With the brush upright, the arm hid the fresh paint from an overhead camera.</li>
     <li>The canvas moved 4 cm so the arm could reach every point with the brush tilted.</li>
     <li>The first camera loop only watched the center of each row and did no better than open loop. It improved after I widened it to the full row and fixed a bug at the start of each row.</li>
-    <li>A canvas tilted 2° rises 5.6 mm along a row, more than the force loop's 4 mm correction limit, so the loop ran out of range partway along. Doubling the limit and raising the gain fourfold fixed it.</li>
+    <li>A canvas tilted 2° rises 5.6 mm along a row, more than the force loop's 4 mm correction limit, so the loop ran out of range partway along. Doubling the limit and raising the gain fourfold cut force only's error on the tilted step wedge from 0.092 to 0.036.</li>
   </ul>
-  <p class="next"><a href="earlier.html">Next: other work</a></p>
+  <p class="next"><a href="llm.html">Next: LLM experiments</a></p>
 </div>

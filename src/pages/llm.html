@@ -1,0 +1,30 @@
+<!--{
+"title": "LLM experiments | Angelo Chaca",
+"og_title": "LLM experiments",
+"description": "Removing the refusal direction from a small open language model, and a git-based research setup where coding agents run and record experiments.",
+"og_image": "llm/direction-similarity.png"
+}-->
+<div class="wrap">
+  <h1>LLM experiments</h1>
+  <p>I run experiments on small open language models on my laptop. Coding agents (Claude Code and Gemini) write most of the code. I pick the questions, design the checks and read the results.</p>
+  <p class="meta">Personal project, November 2026 to present. Qwen3-1.7B on a MacBook.</p>
+
+  <h2>Removing a refusal direction</h2>
+  <p>A 2024 paper by Arditi et al. found that refusal in chat models is mostly carried by one direction in the model's activations. I replicated it on Qwen3-1.7B. The direction at each layer is the difference between the model's average activations on harmful and harmless prompts. Projecting the layer-19 direction out of the weights that write to that space stops the model from refusing.</p>
+
+  {{fig:llm/direction-similarity.png|Heatmap of cosine similarity between the refusal directions found at each of the model's 28 layers, with a bright block from about layer 16 to 28|How similar the direction is between layers. From about layer 16 on, each layer's direction points roughly the same way.|}}
+
+  <p>On 104 held-out harmful prompts, the original model refused 78 and the edited model refused 0. On 100 harmless prompts, the KL divergence between the two models' outputs was 0.162. Arithmetic and code answers didn't change, but the edited model now puts Canberra in Victoria.</p>
+  <p>It isn't a clean result yet. Refusals were counted by keyword, the raw outputs weren't saved, and there's no random-direction control, so some of the 0 could be incoherent answers. The edited weights aren't published.</p>
+
+  <h2>A research setup that keeps agents honest</h2>
+  <p>A small git-based system where agents read papers, propose experiments, run them and record the results. Gemini researches and proposes; Claude turns ideas into runs and keeps the records. They hand work to each other from the command line.</p>
+  <ul>
+    <li>Every run goes through one wrapper that saves the command, code hashes and output.</li>
+    <li>Source texts are sealed with a hash, and the event log can only be appended to.</li>
+    <li>A git pre-commit check blocks edited claims, changed sources and rewritten logs.</li>
+    <li>A result can't be marked supported until a model from the other family re-scores the raw outputs.</li>
+  </ul>
+  <p>First comparison: given the same research brief, Gemini and Claude Opus each cited five real arXiv papers. A script checked every link, title and quote against arXiv.</p>
+  <p class="next"><a href="earlier.html">Next: other work</a></p>
+</div>
